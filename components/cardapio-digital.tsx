@@ -13,7 +13,7 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
 import { cn } from "@/lib/utils"
 import { menuData, categoryNames, categoriesList, type MenuItem } from "@/lib/menu-data"
-import { getStoreStatus, formatNextOpenTime } from "@/lib/store-hours"
+import { getStoreStatus, formatNextOpenTime, getHorarioFuncionamentoTexto } from "@/lib/store-hours"
 import { generateEventId } from "@/lib/tracking"
 
 // Webhook do teste A/B (n8n → Google Sheets). Diferente do webhook de CRM (pedido-iniciado).
@@ -1267,7 +1267,7 @@ export function CardapioDigital({ abVariant }: CardapioDigitalProps) {
           <DialogHeader>
             <DialogTitle className="text-[#8B4513]">Atenção!</DialogTitle>
             <DialogDescription className="text-gray-600">
-              No momento, estamos fechados. Nosso horário de funcionamento é de Terça a Domingo, das 17:30 às 22h.
+              No momento, estamos fechados. Nosso horário de funcionamento é {getHorarioFuncionamentoTexto()}.
               {statusLoja.nextOpenTime && (
                 <span className="mt-2 block font-medium text-[#8B4513]"> {/* <--- TROQUE PARA span E ADICIONE "block" */}
                   Abriremos novamente {formatNextOpenTime(statusLoja.nextOpenTime)}
